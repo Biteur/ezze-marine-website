@@ -178,3 +178,15 @@ footer a{color:var(--hero-fg)}
 #cookiebar .cookiebtns{display:flex;gap:.5rem}
 #cookiebar .btn{padding:.55rem 1.1rem}
 footer .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--hero-fg);text-decoration:underline;cursor:pointer;justify-self:start}
+/* Privacy policy and other long-form text */
+.legal{max-width:46rem}
+.legal h2{font-size:1.5rem;margin:2.5rem 0 .75rem}
+.legal h2:first-child{margin-top:0}
+.legal h3{font-size:1.125rem;margin:1.5rem 0 .4rem}
+.legal p,.legal li{color:var(--muted)}
+.legal p{margin:0 0 1rem}
+.legal ul{margin:0 0 1rem;padding-left:1.25rem}
+.legal a{color:var(--accent);font-weight:600}
+.formnote{margin:0;font-size:.875rem;color:var(--muted)}
+.formnote a{color:var(--accent)}
+#cookiebar p a{color:var(--hero-fg)}

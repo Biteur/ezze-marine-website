@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Consent mode: nothing is stored until the visitor accepts (see consent.js) -->
+<!-- Basic consent mode: Google Tag Manager and Analytics load only after the visitor clicks Accept (see consent.js) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
-try{if(localStorage.getItem('ezze-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+window.ezzeLoadAnalytics=function(){
+  window['ga-disable-G-GEDBG2LGNV']=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.ezzeAnalyticsLoaded)return;window.ezzeAnalyticsLoaded=true;
+  dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  ['https://www.googletagmanager.com/gtm.js?id=GTM-5V87Z3SR','https://www.googletagmanager.com/gtag/js?id=G-GEDBG2LGNV'].forEach(function(src){
+    var el=document.createElement('script');el.async=true;el.src=src;document.head.appendChild(el);
+  });
+  gtag('js',new Date());gtag('config','G-GEDBG2LGNV');
+};
+try{if(localStorage.getItem('ezze-consent')==='granted'){window.ezzeLoadAnalytics();}}catch(e){}
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5V87Z3SR');</script>
-<!-- End Google Tag Manager -->
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GEDBG2LGNV"></script>
-<script>gtag('js',new Date());gtag('config','G-GEDBG2LGNV');</script>
-<script src="consent.js?v=1" defer></script>
+<script src="consent.js?v=5" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>Ezze Marine | Subsea tooling, engineering and offshore personnel</title>
@@ -92,13 +92,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128">
+<link rel="stylesheet" href="styles.css?v=20261128b">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V87Z3SR"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html"><img src="logo.png" alt="Ezze Marine" width="219" height="165"></a>
@@ -178,6 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>160 Robinson Road, #14-04, Singapore Business Federation Center, Singapore 068914</span>
     <span class="fcontact">Jeremy Dinkelmann <a class="ic" href="tel:+447853676867"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+44 (0)7853 676867</a>Jerome Pawlak <a class="ic" href="tel:+66909965359"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+66 (0)90 996 5359</a></span>
     <a class="ic" href="https://www.linkedin.com/company/144178329/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Follow us on LinkedIn</a>
+    <a href="privacy.html">Privacy policy</a>
   </div>
 </footer>
 </body>
