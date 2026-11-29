@@ -143,9 +143,10 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;margin:1.5rem 0 0;padding-top:1.25rem;border-top:1px solid var(--line)}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0}
-form{display:grid;gap:1rem;max-width:36rem}
-label{display:grid;gap:.25rem;font-weight:600}
-input,select,textarea{font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:.25rem;background:var(--panel);color:var(--fg)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;max-width:36rem}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;font-weight:600}
+/* width:100% + min-width:0 stop the long dropdown options from pushing the page wider than a phone screen */
+input,select,textarea{width:100%;min-width:0;font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:.25rem;background:var(--panel);color:var(--fg)}
 textarea{min-height:7rem;resize:vertical}
 #msg{min-height:1.5rem;font-weight:600}
 #msg span{display:inline-block;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
@@ -171,6 +172,19 @@ footer a{color:var(--hero-fg)}
   .tool .photo,.tool .ph{max-width:20rem}
 }
 @media (max-width:30rem){.steps,.cases{grid-template-columns:1fr}.link-card,.link-card.half{grid-column:1/-1}}
+/* Phones: compact header. Smaller logo, and the menu becomes one row you can swipe sideways,
+   with "Send an enquiry" first so it is always visible. Cuts the header from ~285px to ~150px tall. */
+@media (max-width:40rem){
+  header.top .wrap{flex-direction:column;align-items:flex-start;gap:.5rem;padding-top:.75rem;padding-bottom:.5rem}
+  .logo{width:107px;height:60px}
+  .logo img{width:164px;height:124px;left:-28px;top:-26px}
+  nav{flex-wrap:nowrap;align-items:center;gap:1.25rem;width:calc(100% + 1.25rem);margin-right:-1.25rem;padding-right:1.25rem;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;font-size:1rem;white-space:nowrap}
+  nav a.navcta{order:-1}
+  #cookiebar{left:.5rem;right:.5rem;bottom:.5rem;padding:.75rem 1rem;gap:.5rem 1rem}
+  #cookiebar p{font-size:.875rem;flex-basis:100%}
+}
 @media (prefers-reduced-motion:reduce){@starting-style{#msg span{transform:none}}.btn:active,.link-card:active,.link-card:hover .arrow{transform:none}}
 /* Cookie consent bar (built by consent.js) */
 #cookiebar{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;max-width:44rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;background:var(--hero-bg);color:var(--hero-fg);padding:1rem 1.25rem;border-radius:.375rem;box-shadow:0 8px 28px rgba(6,26,61,.28)}
