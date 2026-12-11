@@ -69,6 +69,7 @@ nav a.navcta:active{background:var(--signal-hover);color:#FFFFFF}
 .hero{padding:6rem 0 5.5rem}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:4rem;align-items:end}
 .hero h1{font-size:clamp(3.25rem,9vw,7.25rem);font-weight:800;font-stretch:125%;font-variation-settings:"wdth" 125;line-height:.9;letter-spacing:-.035em;max-width:8ch}
+.hero h1 .kicker{display:block;width:max-content;max-width:min(100%,36rem);margin:0 0 1.25rem;font-size:clamp(.8125rem,1.2vw,.9375rem);font-weight:600;font-stretch:100%;font-variation-settings:"wdth" 100;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
 .hero .tagline{margin:1.5rem 0 0;font-size:clamp(1.125rem,2vw,1.4rem);font-weight:500;line-height:1.35;color:#D6E4FA;max-width:30ch;padding-left:1rem;border-left:3px solid var(--signal)}
 .hero p.lead{color:var(--hero-muted);max-width:36rem;font-size:1.0625rem;margin:2rem 0 2.25rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
