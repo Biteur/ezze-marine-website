@@ -29,3 +29,13 @@ Other pages (`assets/atmosphere.css`, `assets/atmosphere.js`, about 9 KB togethe
 Also: `favicon.ico` added (copied from the public site) to stop a 404 in the console.
 
 Tests: `node tests/cinematic.cjs` now also checks the surface layer, the five ray shafts, that the cards end up visible, and that every inner page has a header scene.
+
+## Review follow-up (PR #3 comment)
+
+- Reduced motion is followed live in both directions on every page. Canvases stop and clear, hidden blocks are revealed, and motion resumes when the preference is turned back off. The scroll and frame loops also re-check the preference, in case a change event is missed.
+- Every IntersectionObserver use is feature-detected. Without one, the canvases run and nothing is hidden.
+- Keyboard: a focused card or block is shown at once (`:focus-within` plus a `focusin` handler). `scroll-padding-top` follows the real sticky-header height, so focused items never sit under the header, including the two-row header on phones.
+- WCAG 2.2.2: a round pause/play button at the bottom right of every page (`.motion-toggle`, `aria-pressed`, labelled). It freezes all continuous decorative motion: particles, light shafts, caustics, the scan sweep and the surface drift. Scrolling still drives the descent. The choice is remembered across pages, and the button is hidden when reduced motion is on, since nothing moves then.
+- Privacy and thanks headers are fully static: no rays, no title animation and no canvas.
+- `atmosphere.css` and `atmosphere.js` are now loaded on the home page too, for the pause control.
+- New test: `node tests/motion-a11y.cjs` covers all of the above.

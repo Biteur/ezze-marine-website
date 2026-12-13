@@ -37,6 +37,7 @@
 .services .service:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 70% at 100% 0%,#59d1e826,transparent 60%);opacity:0;transition:opacity .45s}
 @media(hover:hover) and (pointer:fine){.services .service:hover{box-shadow:0 22px 55px #01040c8c,0 0 0 1px #59d1e840}.services .service:hover:after{opacity:1}}
 .js .services .service.pre{opacity:0;transform:translateY(26px) scale(.98)}
+.js .services .service.pre:focus-within,.js .services .service.in:focus-within{opacity:1;transform:none;transition:none}
 .js .services .service.in{opacity:1;transform:none;transition:opacity .8s var(--d,0s),transform .9s cubic-bezier(.23,1,.32,1) var(--d,0s),border-color .25s}
 @media(max-width:700px){
   .descent-stage{align-items:flex-start}

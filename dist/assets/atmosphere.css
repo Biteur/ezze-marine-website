@@ -6,12 +6,12 @@
    ===================================================================== */
 .pagehead{position:relative;overflow:hidden;isolation:isolate}
 .pagehead::before,.pagehead::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.pagehead::before{background:linear-gradient(100deg,transparent 0 16%,#c8f5fa17 21%,transparent 29%),linear-gradient(80deg,transparent 0 50%,#c8f5fa12 56%,transparent 65%),linear-gradient(95deg,transparent 0 70%,#c8f5fa0d 74%,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);animation:headrays 14s ease-in-out infinite alternate}
+.pagehead:not([data-scene="plain"])::before{background:linear-gradient(100deg,transparent 0 16%,#c8f5fa17 21%,transparent 29%),linear-gradient(80deg,transparent 0 50%,#c8f5fa12 56%,transparent 65%),linear-gradient(95deg,transparent 0 70%,#c8f5fa0d 74%,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);animation:headrays 14s ease-in-out infinite alternate}
 @keyframes headrays{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
 .pagehead .fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .pagehead .wrap{position:relative}
-.pagehead h1,.pagehead p{animation:rise .9s cubic-bezier(.23,1,.32,1) both}
-.pagehead p{animation-delay:.12s}
+.pagehead:not([data-scene="plain"]) h1,.pagehead:not([data-scene="plain"]) p{animation:rise .9s cubic-bezier(.23,1,.32,1) both}
+.pagehead:not([data-scene="plain"]) p{animation-delay:.12s}
 @keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
 .pagehead[data-scene="services"]{background:radial-gradient(ellipse at 88% 20%,#1d6e8a,transparent 55%),linear-gradient(180deg,#0E4E72 0%,#082a48 55%,#050d19 100%)}
 .pagehead[data-scene="tooling"]{background:radial-gradient(ellipse at 85% 35%,#174b63,#081a2b 55%,#050d19)}
@@ -33,10 +33,23 @@
 .cat:target{border-color:#59d1e8;box-shadow:0 0 0 1px #59d1e8,0 0 40px #59d1e826}
 html.js .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.23,1,.32,1) var(--d,0s),border-color .35s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.in{opacity:1;transform:none}
+/* keyboard users never land on an invisible block */
+html.js .rv:focus-within{opacity:1;transform:none;transition:none}
 
 @view-transition{navigation:auto}
 @keyframes caustic{from{transform:translateX(-2%) scaleY(1)}to{transform:translateX(2%) scaleY(1.12)}}
+
+/* Pause control (WCAG 2.2.2): freezes every continuous decorative animation */
+.motion-toggle{position:fixed;right:14px;bottom:14px;z-index:30;width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #59d1e866;background:#071321d9;color:#eff7fc;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px #01040c80;transition:border-color .2s,background .2s}
+.motion-toggle svg{width:14px;height:14px;fill:currentColor}
+.motion-toggle:hover{border-color:#59d1e8;background:#0a1e31}
+.motion-toggle:focus-visible{outline:3px solid #59d1e8;outline-offset:3px}
+html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
+html.motion-paused .pagehead h1,html.motion-paused .pagehead p{animation:none!important}
+@media (max-width:900px){body{padding-bottom:60px}}
+@media print{.motion-toggle{display:none}}
 @media (prefers-reduced-motion:reduce){
+  .motion-toggle{display:none}
   .pagehead::before,.pagehead::after,.pagehead h1,.pagehead p{animation:none!important}
   html.js .rv{opacity:1;transform:none;transition:none}
   @view-transition{navigation:none}
