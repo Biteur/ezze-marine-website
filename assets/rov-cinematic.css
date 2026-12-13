@@ -1,0 +1,14 @@
+/* A single uninterrupted subsea scene. Native scrolling, no pinned panels. */
+.rov-hero {isolation:isolate;min-height: min(850px,84vh);background:#040d1a;--rov-x:0px;--rov-y:0px;--rov-scale:1.13}
+.rov-hero:before {display:none}
+.rov-scene {position:absolute;inset:0;pointer-events:none;transform:translate3d(var(--rov-x),var(--rov-y),0) scale(var(--rov-scale));transform-origin:50% 50%}
+.rov-scene img,.rov-effects {position:absolute;inset:0;width:100%;height:100%;display:block}
+.rov-scene img {object-fit:cover;object-position:72% 50%}
+.rov-shade {position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,9,18,.84) 0%,rgba(2,9,18,.56) 35%,rgba(2,9,18,.06) 76%),linear-gradient(0deg,#050d19 0%,transparent 27%)}
+.rov-hero .wrap {z-index:2}
+.rov-hero .kicker {text-shadow:0 2px 12px #020914}
+.rov-hero h1,.rov-hero .lead {text-shadow:0 3px 24px #020914}
+.rov-hero.rov-motion .rov-scene {will-change:transform}
+@media(max-width:850px){.rov-hero{min-height:680px}.rov-scene img{object-position:83% 50%}.rov-shade{background:linear-gradient(90deg,#020914e8,#02091480 57%,#02091435),linear-gradient(0deg,#050d19,transparent 35%)}}
+@media(max-width:520px){.rov-hero{min-height:620px}.rov-scene img{object-position:82% 50%}.rov-shade{background:linear-gradient(90deg,#020914e8,#02091465),linear-gradient(0deg,#050d19,transparent 43%)}}
+@media(prefers-reduced-motion:reduce){.rov-scene{transform:none!important;will-change:auto!important}.rov-effects{display:none}}

@@ -1,0 +1,5 @@
+/* White navigation becomes frosted glass after scrolling. */
+header{transition:background-color .28s ease,backdrop-filter .28s ease,border-color .28s ease}
+html.nav-scrolled header{background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(16px) saturate(135%);backdrop-filter:blur(16px) saturate(135%);border-bottom-color:rgba(205,219,230,.65)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.nav-scrolled header{background:rgba(255,255,255,.94)!important}}
+@media(prefers-reduced-motion:reduce){header{transition:none!important}}

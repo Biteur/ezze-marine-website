@@ -1,0 +1,1 @@
+(()=>{const root=document.documentElement;const sync=()=>root.classList.toggle('nav-scrolled',window.scrollY>24);sync();window.addEventListener('scroll',sync,{passive:true});window.addEventListener('pageshow',sync);})();
