@@ -9,8 +9,8 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = canvas.getContext('2d');
   const clamp = n => Math.max(0, Math.min(1, n));
-  let frame = 0, visible = true, width = 0, height = 0;
-  const particles = Array.from({length: 50}, (_, i) => ({
+  let frame = 0, visible = true, width = 0, height = 0, p = 0, last = 0, drift = 0;
+  const particles = Array.from({length: innerWidth < 700 ? 36 : 56}, (_, i) => ({
     x: ((i * 73 + 19) % 101) / 101, y: ((i * 43 + 11) % 97) / 97,
     size: 0.6 + (i % 5) * 0.29, speed: 0.12 + (i % 7) * 0.045
   }));
@@ -21,11 +21,13 @@
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  function paint() {
+  // scroll position sets the scene; a slow clock keeps marine snow drifting when the visitor pauses
+  function paint(t) {
     frame = 0;
-    if (motion.matches || !visible) return;
+    if (motion.matches || !visible || document.hidden) return;
+    drift += Math.min(((t || 0) - last) / 1000 || 0, 0.05) * 0.012; last = t || 0;
     const range = Math.max(1, scene.offsetHeight - stage.offsetHeight);
-    const p = clamp((header.offsetHeight - scene.getBoundingClientRect().top) / range);
+    p = clamp((header.offsetHeight - scene.getBoundingClientRect().top) / range);
     scene.style.setProperty('--progress', p.toFixed(4));
     scene.style.setProperty('--rov', clamp((p - .23) / .55).toFixed(4));
     scene.style.setProperty('--ray', (1 - p).toFixed(4));
@@ -34,13 +36,14 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     for (const q of particles) {
-      const y = ((q.y - p * q.speed + 1) % 1) * height;
-      const x = ((q.x + p * q.speed * .2) % 1) * width;
+      const y = ((((q.y - p * q.speed + drift * q.speed * 6) % 1) + 1) % 1) * height;
+      const x = ((((q.x + p * q.speed * .2 + Math.sin(drift * 40 + q.y * 9) * .004) % 1) + 1) % 1) * width;
       ctx.fillStyle = 'rgba(170,225,239,' + (0.18 + q.size * .12) + ')';
       ctx.beginPath(); ctx.arc(x, y, q.size, 0, Math.PI * 2); ctx.fill();
     }
+    frame = requestAnimationFrame(paint);
   }
-  function schedule() { if (!frame && !motion.matches && visible) frame = requestAnimationFrame(paint); }
+  function schedule() { if (!frame && !motion.matches && visible) { last = performance.now(); frame = requestAnimationFrame(paint); } }
   function configure() {
     scene.classList.toggle('cinematic-enabled', !motion.matches);
     if (motion.matches) { if(frame) cancelAnimationFrame(frame); frame = 0; counter.textContent='1000'; }
@@ -50,6 +53,17 @@
   addEventListener('resize', () => {measure(); schedule();}, {passive:true});
   if ('ResizeObserver' in window) new ResizeObserver(() => {measure(); schedule();}).observe(header);
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible=entries[0].isIntersecting; if (visible) schedule();}).observe(scene);
+  document.addEventListener('visibilitychange', schedule);
   if (motion.addEventListener) motion.addEventListener('change',configure); else motion.addListener(configure);
   configure();
+
+  // Expertise cards appear one after another as they enter the viewport.
+  const cards = document.querySelectorAll('.services .service');
+  if (cards.length && 'IntersectionObserver' in window && !motion.matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); e.target.classList.remove('pre'); io.unobserve(e.target);
+    }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+    cards.forEach((card, i) => { card.style.setProperty('--d', (i % 3) * .1 + Math.floor(i / 3) * .08 + 's'); card.classList.add('pre'); io.observe(card); });
+  }
 })();

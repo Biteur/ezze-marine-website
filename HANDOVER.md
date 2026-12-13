@@ -7,3 +7,25 @@ Preview: python3 -m http.server 8000 --directory dist
 Validation: JavaScript syntax, ten pages, all local links/anchors, six service cards, and unchanged original non-home files passed. The local browser test could not launch because the Chromium executable was missing. A Playwright smoke test is included at tests/cinematic.cjs; run with Node and an installed Playwright Chromium browser. Claude should additionally review Safari/mobile, the visual transitions, layout, reduced motion, accessibility and Lighthouse before approval. The image is illustrative, not a photograph of company operations.
 
 No deployment, merge or live site changes are authorized. Do not send real enquiries in tests.
+
+## Review pass (Claude Code)
+
+Built on top of the version above; nothing removed.
+
+Home page
+- Longer descent (320vh desktop, 260vh mobile) so the readout and ROV reveal are not rushed.
+- New `.descent-surface` layer: a bright waterline with slow caustics that fades out as you go down, so the stormy surface photo hands over to the descent without a hard cut.
+- Five soft, slowly swaying light shafts instead of one static ray; they rise and fade with depth.
+- Particles now drift continuously while the section is on screen (time-based, paused off-screen, on hidden tabs and under reduced motion); 36 on phones, 56 on desktop.
+- ROV image served as WebP (75 KB) with the JPEG as fallback through `image-set()`.
+- Mobile: the ROV sits in the lower half of the stage, under the text, and the depth readout moves to the left so it never covers the vehicle.
+- The six expertise cards appear in a staggered sequence when scrolled into view, with a turquoise hover glow. They stay fully clickable `<a>` elements and are visible without JavaScript and under reduced motion.
+
+Other pages (`assets/atmosphere.css`, `assets/atmosphere.js`, about 9 KB together)
+- Each page header has a scene of its own through `data-scene`: services (light shafts), tooling (fine engineering grid), diving (rising bubbles), photogrammetry (scan sweep over a dot grid), projects (contour lines), about (caustics), contact (calm snow); privacy and thanks stay plain.
+- Content blocks fade up as they enter the viewport; those already on screen at load are left alone, so there is no flash and no layout shift.
+- All decoration is `aria-hidden`, and nothing hijacks scrolling. Reduced motion turns all of it off.
+
+Also: `favicon.ico` added (copied from the public site) to stop a 404 in the console.
+
+Tests: `node tests/cinematic.cjs` now also checks the surface layer, the five ray shafts, that the cards end up visible, and that every inner page has a header scene.

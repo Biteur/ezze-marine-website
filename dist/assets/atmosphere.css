@@ -1,0 +1,43 @@
+/* Ezze Marine — inner-page atmospheres.
+   Each page header is a different place in the same water column; content cards share the
+   homepage's hover language and reveal gently on scroll. All motion stops with reduced motion. */
+/* =====================================================================
+   INNER PAGES — one atmosphere per page, same identity
+   ===================================================================== */
+.pagehead{position:relative;overflow:hidden;isolation:isolate}
+.pagehead::before,.pagehead::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pagehead::before{background:linear-gradient(100deg,transparent 0 16%,#c8f5fa17 21%,transparent 29%),linear-gradient(80deg,transparent 0 50%,#c8f5fa12 56%,transparent 65%),linear-gradient(95deg,transparent 0 70%,#c8f5fa0d 74%,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);animation:headrays 14s ease-in-out infinite alternate}
+@keyframes headrays{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.pagehead .fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pagehead .wrap{position:relative}
+.pagehead h1,.pagehead p{animation:rise .9s cubic-bezier(.23,1,.32,1) both}
+.pagehead p{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.pagehead[data-scene="services"]{background:radial-gradient(ellipse at 88% 20%,#1d6e8a,transparent 55%),linear-gradient(180deg,#0E4E72 0%,#082a48 55%,#050d19 100%)}
+.pagehead[data-scene="tooling"]{background:radial-gradient(ellipse at 85% 35%,#174b63,#081a2b 55%,#050d19)}
+.pagehead[data-scene="tooling"]::after{background-image:linear-gradient(#59d1e812 1px,transparent 1px),linear-gradient(90deg,#59d1e812 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(60% 90% at 82% 45%,#000,transparent);mask-image:radial-gradient(60% 90% at 82% 45%,#000,transparent)}
+.pagehead[data-scene="diving"]{background:radial-gradient(ellipse at 80% 0%,#2a9fbd66,transparent 55%),linear-gradient(180deg,#126f92 0%,#0a3f66 50%,#06182c 100%)}
+.pagehead[data-scene="photogrammetry"]{background:radial-gradient(ellipse at 85% 40%,#0f3a5a,#061629 60%,#030a15)}
+.pagehead[data-scene="photogrammetry"]::after{background:linear-gradient(180deg,transparent 48%,#59d1e85c 50%,transparent 52%) 0 0/100% 220% no-repeat,radial-gradient(#59d1e838 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(70% 100% at 78% 50%,#000,transparent);mask-image:radial-gradient(70% 100% at 78% 50%,#000,transparent);animation:scan 6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes scan{from{background-position:0 100%,0 0}to{background-position:0 0,0 0}}
+.pagehead[data-scene="projects"]{background:radial-gradient(ellipse at 90% 30%,#123f5c,#071a2e 55%,#040b16)}
+.pagehead[data-scene="projects"]::after{opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%2359d1e8' stroke-opacity='.4'%3E%3Cpath d='M0 250 C120 210 200 270 320 230 S520 200 600 240'/%3E%3Cpath d='M0 220 C140 180 220 240 330 200 S520 170 600 205'/%3E%3Cpath d='M0 190 C150 150 240 205 340 170 S520 140 600 172'/%3E%3Cpath d='M0 160 C160 120 250 172 350 140 S520 112 600 140'/%3E%3Cpath d='M0 130 C170 92 260 140 360 110 S520 86 600 108'/%3E%3C/svg%3E") right bottom/1100px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}
+.pagehead[data-scene="about"]{background:linear-gradient(180deg,#1a8fab 0%,#0e5a82 45%,#071f3a 100%)}
+.pagehead[data-scene="about"]::after{bottom:auto;height:45%;background:radial-gradient(16% 40% at 20% 0%,#c8fafa38,transparent 70%),radial-gradient(14% 36% at 55% 0%,#c8fafa2e,transparent 70%),radial-gradient(18% 40% at 85% 0%,#c8fafa33,transparent 70%);animation:caustic 9s ease-in-out infinite alternate}
+.pagehead[data-scene="contact"]{background:radial-gradient(ellipse at 88% 40%,#143c50,transparent 60%),linear-gradient(180deg,#062244 0%,#030f22 70%,#02070f 100%)}
+.pagehead[data-scene="plain"]{background:radial-gradient(ellipse at 90% 30%,#123f5c,#081a2b 55%,#050d19)}
+
+/* inner-page cards: same hover language as the expertise cards */
+.cat,.case,.outcome,.inner .steps li{transition:border-color .35s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.23,1,.32,1),opacity .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){.cat:hover,.case:hover,.inner .steps li:hover{border-color:#59d1e8aa;transform:translateY(-3px)}}
+.cat:target{border-color:#59d1e8;box-shadow:0 0 0 1px #59d1e8,0 0 40px #59d1e826}
+html.js .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.23,1,.32,1) var(--d,0s),border-color .35s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+
+@view-transition{navigation:auto}
+@keyframes caustic{from{transform:translateX(-2%) scaleY(1)}to{transform:translateX(2%) scaleY(1.12)}}
+@media (prefers-reduced-motion:reduce){
+  .pagehead::before,.pagehead::after,.pagehead h1,.pagehead p{animation:none!important}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  @view-transition{navigation:none}
+}

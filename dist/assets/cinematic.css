@@ -2,11 +2,11 @@
 .ocean-surface:before{background:linear-gradient(90deg,#020b17ed 2%,#06142485 56%,#06142420),linear-gradient(0deg,#071524 0%,transparent 42%),url('surface.webp') center/cover}
 .ocean-descent{position:relative;background:#030b15;--progress:0;--rov:0;--ray:1;--copy:1;--shift:0px}
 .descent-stage{position:relative;min-height: min(760px,85vh);isolation:isolate;overflow:hidden;display:flex;align-items:center;background:#04101f}
-.ocean-descent.cinematic-enabled{height:240vh}
+.ocean-descent.cinematic-enabled{height:320vh}
 .cinematic-enabled .descent-stage{position:sticky;top:var(--header-height,100px);height:calc(100vh - var(--header-height,100px));min-height:0}
 .descent-water,.descent-rov,.descent-rays,.descent-shade,.descent-particles{position:absolute;inset:0;pointer-events:none}
 .descent-water{background:radial-gradient(ellipse at 60% -30%,#387e9c 0%,#0d344e 38%,#03101e 85%);filter:brightness(calc(1 - var(--progress)*.55));transform:scale(1.05) translateY(var(--shift))}
-.descent-rov{background:url('hero.jpg') 65% center/cover no-repeat;opacity:var(--rov);transform:scale(calc(1.02 + var(--progress)*.06));will-change:opacity,transform}
+.descent-rov{background:url('hero.jpg') 65% center/cover no-repeat;background-image:image-set(url('hero.webp') type('image/webp'),url('hero.jpg') type('image/jpeg'));opacity:var(--rov);transform:scale(calc(1.02 + var(--progress)*.06));will-change:opacity,transform}
 .descent-rays{background:conic-gradient(from 157deg at 65% -10%,transparent 0deg,#93e9ff25 9deg,transparent 15deg,#82d7ef19 25deg,transparent 39deg);mix-blend-mode:screen;opacity:var(--ray);transform:translateY(var(--shift))}
 .descent-shade{background:linear-gradient(90deg,#020910d9 0%,#020910a0 33%,transparent 80%),linear-gradient(0deg,#030b15 0%,transparent 25%)}
 .descent-particles{width:100%;height:100%;opacity:.65}
@@ -18,5 +18,32 @@
 .depth-display small{font-size:11px;letter-spacing:.06em}
 .depth-track{height:3px;width:112px;margin:9px 0 0 auto;background:#c9f5ff30}.depth-track i{display:block;width:100%;height:100%;background:#59d1e8;transform:scaleX(var(--progress));transform-origin:left}
 .ocean-descent:not(.cinematic-enabled){--rov:1}
-@media(max-width:700px){.ocean-descent.cinematic-enabled{height:185vh}.descent-copy{padding-bottom:115px}.descent-copy h2{font-size:clamp(45px,12vw,75px)}.descent-rov{background-position:66% center}.descent-shade{background:linear-gradient(90deg,#020910da,#02091065),linear-gradient(0deg,#030b15,transparent 30%)}.depth-display{bottom:4%;right:6%}}
+@media(max-width:700px){.ocean-descent.cinematic-enabled{height:260vh}.descent-copy{padding-bottom:115px}.descent-copy h2{font-size:clamp(45px,12vw,75px)}.descent-rov{background-position:66% center}.descent-shade{background:linear-gradient(90deg,#020910da,#02091065),linear-gradient(0deg,#030b15,transparent 30%)}.depth-display{bottom:4%;right:6%}}
 @media(prefers-reduced-motion:reduce){.ocean-descent.cinematic-enabled{height:auto}.cinematic-enabled .descent-stage{position:relative;top:auto;height:auto;min-height:65vh}.ocean-descent{--rov:1!important;--ray:0!important;--shift:0px!important}.descent-particles,.depth-display{display:none}.descent-rov{transform:none}}
+
+/* --- Review pass: continuous waterline, layered light, staggered cards --- */
+/* just below the surface: bright, rippling light that fades as the visitor descends */
+.descent-surface{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#6aa3bccc 0%,#2f6f8fa6 9%,#15466580 24%,transparent 52%);opacity:clamp(0,calc(1 - var(--progress)*2.4),1);transform:translateY(calc(var(--progress)*-30%))}
+.descent-surface:before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:30%;mix-blend-mode:screen;background:radial-gradient(18% 34% at 18% 12%,#c4fbff55,transparent 70%),radial-gradient(14% 30% at 47% 6%,#c4fbff4a,transparent 70%),radial-gradient(20% 34% at 80% 16%,#c4fbff44,transparent 70%);animation:caustic 9s ease-in-out infinite alternate}
+@keyframes caustic{from{transform:translateX(-2%) scaleY(1)}to{transform:translateX(2%) scaleY(1.15)}}
+/* light shafts: a second, slower parallax layer that sways and fades with depth */
+.descent-rays span{position:absolute;top:-12%;height:115%;width:7%;background:linear-gradient(180deg,#bdf3ff36,transparent 78%);filter:blur(9px);transform-origin:top center;animation:sway 12s ease-in-out infinite alternate}
+.descent-rays{transform:translateY(calc(var(--progress)*-80px))}
+.descent-rays span:nth-child(1){left:38%;rotate:16deg}.descent-rays span:nth-child(2){left:52%;rotate:9deg;width:10%;animation-delay:-4s}.descent-rays span:nth-child(3){left:64%;rotate:4deg;animation-delay:-7s}.descent-rays span:nth-child(4){left:76%;rotate:-2deg;width:11%;animation-delay:-2s}.descent-rays span:nth-child(5){left:88%;rotate:-7deg;animation-delay:-9s}
+@keyframes sway{from{opacity:.5;translate:-2% 0}to{opacity:1;translate:2% 0}}
+/* expertise cards: revealed one by one, turquoise glow on hover */
+.js .services.reveal{opacity:1;transform:none}
+.services .service{position:relative;isolation:isolate;overflow:hidden}
+.services .service:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 70% at 100% 0%,#59d1e826,transparent 60%);opacity:0;transition:opacity .45s}
+@media(hover:hover) and (pointer:fine){.services .service:hover{box-shadow:0 22px 55px #01040c8c,0 0 0 1px #59d1e840}.services .service:hover:after{opacity:1}}
+.js .services .service.pre{opacity:0;transform:translateY(26px) scale(.98)}
+.js .services .service.in{opacity:1;transform:none;transition:opacity .8s var(--d,0s),transform .9s cubic-bezier(.23,1,.32,1) var(--d,0s),border-color .25s}
+@media(max-width:700px){
+  .descent-stage{align-items:flex-start}
+  .descent-copy{padding-top:28px}
+  .descent-rov{background-size:auto 64%;background-position:88% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 32%,#000 58%);mask-image:linear-gradient(180deg,transparent 32%,#000 58%)}
+  .descent-shade{background:linear-gradient(180deg,#020910e8 0%,#020910a8 34%,transparent 58%),linear-gradient(0deg,#030b15,transparent 16%)}
+  .depth-display{left:6%;right:auto;text-align:left}
+  .depth-track{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.descent-surface,.descent-rays span{display:none}.js .services .service.pre{opacity:1;transform:none}}
